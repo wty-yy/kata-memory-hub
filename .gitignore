@@ -1,0 +1,31 @@
+# Runtime data, SQLite databases, backups, and logs
+data/
+backups/
+logs/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.log
+
+# Secrets and environment configurations (keep *.example.* templates)
+config/*
+!config/*.example.*
+.env
+*.env
+!*.example.env
+!*.env.example
+agent/.env
+agent/state/
+cli/.env
+
+# Generated release bundles and local scratch artifacts
+client-release/
+artifacts/
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "tokens": [
+    {
+      "device_id": "workstation",
+      "display_name": "Dev-Workstation",
+      "role": "admin",
+      "token": "mh_adm_replace_with_generated_token"
+    },
+    {
+      "device_id": "gpu-node-01",
+      "display_name": "GPU-Node-01",
+      "role": "write_only",
+      "token": "mh_w_replace_with_generated_token"
+    }
+  ]
+}

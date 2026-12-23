@@ -1,0 +1,19 @@
+[Unit]
+Description=Kata Memory Hub Private Multi-Device Conversation Server
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/kata-memory-hub
+EnvironmentFile=-/opt/kata-memory-hub/config/hub.env
+ExecStart=/usr/bin/python3 -m hub.server --data-dir /opt/kata-memory-hub/data --config-dir /opt/kata-memory-hub/config --release-dir /opt/kata-memory-hub/client-release
+Restart=always
+RestartSec=3
+Nice=5
+CPUQuota=30%
+MemoryHigh=256M
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

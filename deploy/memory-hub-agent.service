@@ -1,0 +1,17 @@
+[Unit]
+Description=Memory Hub Incremental Conversation Collector Agent
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=__AGENT_ROOT__
+ExecStart=/usr/bin/python3 __AGENT_ROOT__/agent/run.py --daemon --env __AGENT_ROOT__/agent/.env
+Restart=always
+RestartSec=10
+Nice=15
+IOSchedulingClass=idle
+CPUQuota=20%
+MemoryHigh=256M
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,47 @@
+# User-level (non-root, --no-tun) EasyTier v2.6+ template for shared GPU servers
+# Minimal upload-only mode:
+# 1. Zero root, zero TUN NIC, zero system route changes.
+# 2. Local port-forward 127.0.0.1:1112 -> Memory Hub (<HUB_MESH_IP>:1112).
+# 3. Least-privilege group `lab-uploader` ONLY (never place admin/trusted secrets here).
+#    Trusted workstations enforce default-DROP ACL and reject packets from `lab-uploader`.
+#
+# Save as ~/.config/easytier/config.toml (chmod 600).
+
+instance_name = "<NODE_HOSTNAME>"
+hostname = "<NODE_HOSTNAME>"
+ipv4 = "<NODE_MESH_IP>"   # e.g. 10.20.0.21
+dhcp = false
+listeners = []
+
+[network_identity]
+network_name = "<NETWORK_NAME>"
+network_secret = "<NETWORK_SECRET>"
+
+# Hub relay peer
+[[peer]]
+uri = "tcp://<HUB_PUBLIC_IP>:11010"
+
+[[peer]]
+uri = "udp://<HUB_PUBLIC_IP>:11010"
+
+# Forward local 127.0.0.1:1112 -> Memory Hub (<HUB_MESH_IP>:1112)
+[[port_forward]]
+proto = "tcp"
+bind_addr = "127.0.0.1:1112"
+dst_addr = "<HUB_MESH_IP>:1112"
+
+[flags]
+no_tun = true
+enable_ipv6 = false
+mtu = 1360
+bind_device = false
+proxy_forward_by_system = false
+private_mode = true
+
+# Least-privilege membership: ONLY lab-uploader
+[acl.acl_v1.group]
+members = ["lab-uploader"]
+
+[[acl.acl_v1.group.declares]]
+group_name = "lab-uploader"
+group_secret = "<GROUP_SECRET_LAB>"
