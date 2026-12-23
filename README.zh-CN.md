@@ -1,6 +1,6 @@
 <div align="center">
   <h1>Kata Memory Hub</h1>
-  <p><strong>零依赖 Python 3 私有跨设备 AI 对话记忆归档中心，内置 SQLite WAL/FTS5 全文检索、端侧脱敏与流量护栏</strong></p>
+  <p><strong>私有跨设备 AI 对话记忆归档中心，内置 SQLite WAL/FTS5 全文检索、端侧脱敏与流量护栏</strong></p>
   <p><a href="README.md">🌎 English</a>&nbsp;&nbsp;·&nbsp;&nbsp;<strong>🇨🇳 中文</strong></p>
   <p>
     <a href="https://github.com/wty-yy/kata-portal"><img src="https://img.shields.io/badge/Kata_AI_Tool_Stack-kata--portal-2563EB?style=flat-square&logo=stackblitz&logoColor=white" alt="Kata AI Tool Stack"></a>
