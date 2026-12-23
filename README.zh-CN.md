@@ -2,9 +2,15 @@
   <h1>Kata Memory Hub</h1>
   <p><strong>零依赖 Python 3 私有跨设备 AI 对话记忆归档中心，内置 SQLite WAL/FTS5 全文检索、端侧脱敏与流量护栏</strong></p>
   <p><a href="README.md">🌎 English</a>&nbsp;&nbsp;·&nbsp;&nbsp;<strong>🇨🇳 中文</strong></p>
+  <p>
+    <a href="https://github.com/wty-yy/kata-portal"><img src="https://img.shields.io/badge/Kata_AI_Tool_Stack-kata--portal-2563EB?style=flat-square&logo=stackblitz&logoColor=white" alt="Kata AI Tool Stack"></a>
+    <img src="https://img.shields.io/badge/OS-Linux%20%7C%20macOS-334155?style=flat-square&logo=linux&logoColor=white" alt="支持系统：Linux | macOS">
+    <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16A34A?style=flat-square" alt="MIT 许可证"></a>
+  </p>
 </div>
 
-该仓库属于 **Kata AI Tool Stack**（统一主面板见 [kata-portal](https://github.com/wty-yy/kata-portal)），提供零第三方依赖的 Python 3.10+ 对话归档服务端、增量采集客户端与 CLI 检索工具，用于将工作站与共享 GPU 节点上的 AI 编程对话（`Antigravity CLI`、`Codex CLI`、`Claude Code`）蒸馏汇聚至单个可全文检索的 SQLite WAL/FTS5 数据库，并附带中英双语响应式网页控制台。
+该仓库属于 **Kata AI Tool Stack**，提供零第三方依赖的 Python 3.10+ 对话归档服务端、增量采集客户端与 CLI 检索工具，用于将工作站与共享 GPU 节点上的 AI 编程对话（`Antigravity CLI`、`Codex CLI`、`Claude Code`）蒸馏汇聚至单个可全文检索的 SQLite WAL/FTS5 数据库，并附带中英双语响应式网页控制台。
 
 ## 界面预览
 

@@ -2,9 +2,15 @@
   <h1>Kata Memory Hub</h1>
   <p><strong>Zero-dependency Python 3 private multi-device AI conversation archive with SQLite WAL/FTS5 trigram search, client-side redaction, and traffic guardrails</strong></p>
   <p><strong>🌎 English</strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.zh-CN.md">🇨🇳 中文</a></p>
+  <p>
+    <a href="https://github.com/wty-yy/kata-portal"><img src="https://img.shields.io/badge/Kata_AI_Tool_Stack-kata--portal-2563EB?style=flat-square&logo=stackblitz&logoColor=white" alt="Kata AI Tool Stack"></a>
+    <img src="https://img.shields.io/badge/OS-Linux%20%7C%20macOS-334155?style=flat-square&logo=linux&logoColor=white" alt="OS: Linux | macOS">
+    <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-16A34A?style=flat-square" alt="License: MIT"></a>
+  </p>
 </div>
 
-Part of the **Kata AI Tool Stack** (unified portal: [kata-portal](https://github.com/wty-yy/kata-portal)), this repository provides a zero-dependency Python 3.10+ conversation hub, incremental collector agent, and CLI query tool that aggregate distilled AI coding sessions (`Antigravity CLI`, `Codex CLI`, `Claude Code`) across workstations and shared GPU nodes into a single searchable SQLite WAL/FTS5 database with a bilingual responsive web console.
+Part of the **Kata AI Tool Stack**, this repository provides a zero-dependency Python 3.10+ conversation hub, incremental collector agent, and CLI query tool that aggregate distilled AI coding sessions (`Antigravity CLI`, `Codex CLI`, `Claude Code`) across workstations and shared GPU nodes into a single searchable SQLite WAL/FTS5 database with a bilingual responsive web console.
 
 ## Preview
 
