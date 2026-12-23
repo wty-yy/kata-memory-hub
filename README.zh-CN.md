@@ -4,7 +4,7 @@
   <p><a href="README.md">🌎 English</a>&nbsp;&nbsp;·&nbsp;&nbsp;<strong>🇨🇳 中文</strong></p>
 </div>
 
-该仓库属于 `kata-*` AI 工具栈，提供零第三方依赖的 Python 3.10+ 对话归档服务端、增量采集客户端与 CLI 检索工具，用于将工作站与共享 GPU 节点上的 AI 编程对话（`Antigravity CLI`、`Codex CLI`、`Claude Code`）蒸馏汇聚至单个可全文检索的 SQLite WAL/FTS5 数据库，并附带中英双语响应式网页控制台。
+该仓库属于 **Kata AI Tool Stack**（统一主面板见 [kata-portal](https://github.com/wty-yy/kata-portal)），提供零第三方依赖的 Python 3.10+ 对话归档服务端、增量采集客户端与 CLI 检索工具，用于将工作站与共享 GPU 节点上的 AI 编程对话（`Antigravity CLI`、`Codex CLI`、`Claude Code`）蒸馏汇聚至单个可全文检索的 SQLite WAL/FTS5 数据库，并附带中英双语响应式网页控制台。
 
 ## 界面预览
 
@@ -87,4 +87,4 @@ python3 cli/query.py --hub-url http://127.0.0.1:1112 --token "$TOKEN" traffic
 
 ---
 
-属于 `kata-*` AI 工具栈 — 统一入口与姊妹仓库见 [kata-portal](https://github.com/wty-yy/kata-portal)。
+属于 **Kata AI Tool Stack** — 完整工具栈与统一主面板见 [kata-portal](https://github.com/wty-yy/kata-portal)。

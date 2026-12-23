@@ -4,7 +4,7 @@
   <p><strong>🌎 English</strong>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.zh-CN.md">🇨🇳 中文</a></p>
 </div>
 
-Part of the `kata-*` AI tool stack, this repository provides a zero-dependency Python 3.10+ conversation hub, incremental collector agent, and CLI query tool that aggregate distilled AI coding sessions (`Antigravity CLI`, `Codex CLI`, `Claude Code`) across workstations and shared GPU nodes into a single searchable SQLite WAL/FTS5 database with a bilingual responsive web console.
+Part of the **Kata AI Tool Stack** (unified portal: [kata-portal](https://github.com/wty-yy/kata-portal)), this repository provides a zero-dependency Python 3.10+ conversation hub, incremental collector agent, and CLI query tool that aggregate distilled AI coding sessions (`Antigravity CLI`, `Codex CLI`, `Claude Code`) across workstations and shared GPU nodes into a single searchable SQLite WAL/FTS5 database with a bilingual responsive web console.
 
 ## Preview
 
@@ -87,4 +87,4 @@ Key endpoints include `GET /api/v1/health`, `POST /api/v1/ingest`, `POST /api/v1
 
 ---
 
-Part of the `kata-*` AI stack — see [kata-portal](https://github.com/wty-yy/kata-portal) for the unified web dashboard and sibling repositories.
+Part of the **Kata AI Tool Stack** — see the unified portal [kata-portal](https://github.com/wty-yy/kata-portal) for the full suite.
