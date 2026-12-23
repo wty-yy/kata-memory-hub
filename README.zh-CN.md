@@ -85,13 +85,6 @@ python3 cli/query.py --hub-url http://127.0.0.1:1112 --token "$TOKEN" traffic
 
 核心接口包括 `GET /api/v1/health`、`POST /api/v1/ingest`、`POST /api/v1/heartbeat`、`GET /api/v1/client-release`、`GET /api/v1/stats/daily`、`GET /api/v1/digest`、`GET /api/v1/conversations`、`GET /api/v1/conversations/:id`、`GET /api/v1/search`、`GET /api/v1/devices` 以及 `GET /api/v1/traffic`。
 
-## 测试与校验
-
-```bash
-# 运行解析器、端到端接口与双语前端校验测试
-python3 -m unittest discover -s tests -v
-```
-
 ---
 
 属于 `kata-*` AI 工具栈 — 统一入口与姊妹仓库见 [kata-portal](https://github.com/wty-yy/kata-portal)。

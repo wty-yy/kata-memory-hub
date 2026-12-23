@@ -85,13 +85,6 @@ Runtime secrets, SQLite databases, backups, and cursor state are git-ignored; co
 
 Key endpoints include `GET /api/v1/health`, `POST /api/v1/ingest`, `POST /api/v1/heartbeat`, `GET /api/v1/client-release`, `GET /api/v1/stats/daily`, `GET /api/v1/digest`, `GET /api/v1/conversations`, `GET /api/v1/conversations/:id`, `GET /api/v1/search`, `GET /api/v1/devices`, and `GET /api/v1/traffic`.
 
-## Testing
-
-```bash
-# Run unit, end-to-end API, and Web UI i18n parity tests
-python3 -m unittest discover -s tests -v
-```
-
 ---
 
 Part of the `kata-*` AI stack — see [kata-portal](https://github.com/wty-yy/kata-portal) for the unified web dashboard and sibling repositories.
