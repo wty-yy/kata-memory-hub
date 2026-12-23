@@ -4,6 +4,6 @@ Description=Kata Memory Hub Daily Online SQLite Backup
 [Service]
 Type=oneshot
 WorkingDirectory=/opt/kata-memory-hub
-ExecStart=/usr/bin/python3 /opt/kata-memory-hub/deploy/manage.py backup --data-dir /opt/kata-memory-hub/data --backup-dir /opt/kata-memory-hub/backups --keep 30
+ExecStart=/usr/bin/python3 /opt/kata-memory-hub/scripts/manage.py backup --data-dir /opt/kata-memory-hub/data --backup-dir /opt/kata-memory-hub/backups --keep 30
 Nice=15
 IOSchedulingClass=idle

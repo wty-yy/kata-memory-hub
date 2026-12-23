@@ -19,7 +19,9 @@ CST = dt.timezone(dt.timedelta(hours=8))
 
 
 def _load_env() -> None:
-    root = Path(__file__).resolve().parent.parent
+    cli_dir = Path(__file__).resolve().parent
+    pkg_parent = cli_dir.parent
+    root = pkg_parent.parent if pkg_parent.name == "src" else pkg_parent
     for candidate in (root / "cli" / ".env", root / "agent" / ".env"):
         if not candidate.is_file():
             continue

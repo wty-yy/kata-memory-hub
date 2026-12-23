@@ -18,6 +18,9 @@ config/*
 agent/.env
 agent/state/
 cli/.env
+src/agent/.env
+src/agent/state/
+src/cli/.env
 
 # Generated release bundles and local scratch artifacts
 client-release/

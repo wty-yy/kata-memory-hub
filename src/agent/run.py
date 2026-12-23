@@ -10,17 +10,21 @@ import socket
 import sys
 from pathlib import Path
 
-# Support running both as `python3 -m agent.run` and `python3 agent/run.py`
+# Support running as `python3 src/agent/run.py`, `PYTHONPATH=src python3 -m agent.run`, or `python3 -m src.agent.run`
 if __package__ in (None, ""):
     sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-
-from agent.client import load_dotenv, run_daemon, run_sync_once
+    from agent.client import load_dotenv, run_daemon, run_sync_once
+else:
+    from .client import load_dotenv, run_daemon, run_sync_once
 
 
 def main(argv: list[str] | None = None) -> int:
     agent_dir = Path(__file__).resolve().parent
+    pkg_parent = agent_dir.parent
+    repo_root = pkg_parent.parent if pkg_parent.name == "src" else pkg_parent
+    runtime_agent_dir = (repo_root / "agent") if pkg_parent.name == "src" else agent_dir
     parser = argparse.ArgumentParser(description="Memory Hub incremental agent")
-    parser.add_argument("--env", default=str(agent_dir / ".env"), help="Path to .env file")
+    parser.add_argument("--env", default=str(runtime_agent_dir / ".env"), help="Path to .env file")
     parser.add_argument("--once", action="store_true", help="Run a single sync pass and exit")
     parser.add_argument("--dry-run", action="store_true", help="Scan & measure batch size without uploading or saving cursors")
     parser.add_argument("--daemon", action="store_true", help="Run continuously on interval")
@@ -40,7 +44,7 @@ def main(argv: list[str] | None = None) -> int:
     token = args.token or os.environ.get("MEMORY_HUB_TOKEN", "")
     device_name = args.device_name or os.environ.get("MEMORY_HUB_DEVICE_NAME", socket.gethostname())
     home = Path(args.home or os.environ.get("MEMORY_HUB_SCAN_HOME") or os.path.expanduser("~"))
-    state_dir = Path(args.state_dir or os.environ.get("MEMORY_HUB_STATE_DIR") or (agent_dir / "state"))
+    state_dir = Path(args.state_dir or os.environ.get("MEMORY_HUB_STATE_DIR") or (runtime_agent_dir / "state"))
     src_str = args.sources or os.environ.get("MEMORY_HUB_SOURCES", "agy_cli,codex,claude")
     sources = {s.strip() for s in src_str.split(",") if s.strip()}
     lookback_days = args.lookback_days if args.lookback_days >= 0 else int(os.environ.get("MEMORY_HUB_LOOKBACK_DAYS", "14"))

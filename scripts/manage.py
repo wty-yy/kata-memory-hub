@@ -14,8 +14,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+SRC_DIR = ROOT / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
 from hub.db import MemoryHubDB
 
@@ -81,15 +82,19 @@ def cmd_add_device(args: argparse.Namespace) -> int:
 
 def cmd_install_agent(args: argparse.Namespace) -> int:
     dest = Path(args.dest).expanduser().resolve()
-    agent_dest = dest / "agent"
-    agent_dest.mkdir(parents=True, exist_ok=True)
+    agent_code_dest = dest / "src" / "agent"
+    agent_code_dest.mkdir(parents=True, exist_ok=True)
+    src_init = dest / "src" / "__init__.py"
+    if not src_init.exists():
+        src_init.write_text('"""Kata Memory Hub source package."""\n', encoding="utf-8")
     for fname in MANAGED_AGENT_FILES:
-        shutil.copy2(ROOT / "agent" / fname, agent_dest / fname)
-    os.chmod(agent_dest / "run.py", 0o755)
+        shutil.copy2(SRC_DIR / "agent" / fname, agent_code_dest / fname)
+    os.chmod(agent_code_dest / "run.py", 0o755)
 
     if args.env_file:
         src_env = Path(args.env_file).expanduser().resolve()
-        dst_env = agent_dest / ".env"
+        dst_env = dest / "agent" / ".env"
+        dst_env.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src_env, dst_env)
         os.chmod(dst_env, 0o600)
 
@@ -113,7 +118,7 @@ def cmd_build_release(args: argparse.Namespace) -> int:
     files_meta: dict[str, dict] = {}
     hash_parts: list[str] = []
     for fname in sorted(MANAGED_AGENT_FILES):
-        src = ROOT / "agent" / fname
+        src = SRC_DIR / "agent" / fname
         raw = src.read_bytes()
         sha = hashlib.sha256(raw).hexdigest()
         (out_dir / fname).write_bytes(raw)

@@ -1,11 +1,11 @@
 [Unit]
-Description=Memory Hub Incremental Conversation Collector Agent
+Description=Kata Memory Hub Incremental Conversation Collector Agent
 After=network-online.target
 
 [Service]
 Type=simple
 WorkingDirectory=__AGENT_ROOT__
-ExecStart=/usr/bin/python3 __AGENT_ROOT__/agent/run.py --daemon --env __AGENT_ROOT__/agent/.env
+ExecStart=/usr/bin/python3 __AGENT_ROOT__/src/agent/run.py --daemon --env __AGENT_ROOT__/agent/.env
 Restart=always
 RestartSec=10
 Nice=15

@@ -6,11 +6,12 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-WEB_DIR = ROOT / "hub" / "web"
+WEB_DIR = ROOT / "src" / "hub" / "web"
 I18N_JS = WEB_DIR / "i18n.js"
 INDEX_HTML = WEB_DIR / "index.html"
 
@@ -21,7 +22,7 @@ CJK_RE = re.compile(r"[\u4e00-\u9fff]")
 def load_messages() -> dict[str, dict[str, str]]:
     src = I18N_JS.read_text(encoding="utf-8")
     m = re.search(r"/\*\s*MESSAGES_JSON_START\s*\*/\s*(\{[\s\S]*?\})\s*/\*\s*MESSAGES_JSON_END\s*\*/", src)
-    assert m is not None, "MESSAGES JSON block markers missing in hub/web/i18n.js"
+    assert m is not None, "MESSAGES JSON block markers missing in src/hub/web/i18n.js"
     return json.loads(m.group(1))
 
 
@@ -76,8 +77,9 @@ class TestWebI18nAndSanitization(unittest.TestCase):
         files = [
             INDEX_HTML,
             I18N_JS,
-            ROOT / "deploy" / "manage.py",
+            ROOT / "scripts" / "manage.py",
             ROOT / "deploy" / "memory-hub.service",
+            ROOT / "deploy" / "memory-hub-agent.service",
             ROOT / "deploy" / "memory-hub-backup.service",
             ROOT / "deploy" / "easytier-lab.toml.template",
         ]
@@ -112,6 +114,21 @@ console.log('NODE_I18N_OK');
 """
         proc = subprocess.run([node, "-e", script], capture_output=True, text=True, check=True)
         self.assertIn("NODE_I18N_OK", proc.stdout)
+
+    def test_cli_entrypoints_help_out_of_the_box(self) -> None:
+        for script_rel in (
+            "src/hub/server.py",
+            "src/agent/run.py",
+            "src/cli/query.py",
+            "scripts/manage.py",
+        ):
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / script_rel), "--help"],
+                cwd=str(ROOT),
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(proc.returncode, 0, f"{script_rel} --help failed: {proc.stderr}")
 
 
 if __name__ == "__main__":

@@ -1,3 +1,4 @@
+#!/usr/bin/env python3
 """Memory Hub HTTP Server (Python 3 stdlib, zero external dependencies).
 
 Features:
@@ -28,14 +29,25 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any
 
-from . import __version__
-from .db import (
-    MemoryHubDB,
-    cst_day_and_month,
-    now_utc_iso,
-    seconds_until_next_cst_midnight,
-    seconds_until_next_cst_month,
-)
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+    from hub import __version__
+    from hub.db import (
+        MemoryHubDB,
+        cst_day_and_month,
+        now_utc_iso,
+        seconds_until_next_cst_midnight,
+        seconds_until_next_cst_month,
+    )
+else:
+    from . import __version__
+    from .db import (
+        MemoryHubDB,
+        cst_day_and_month,
+        now_utc_iso,
+        seconds_until_next_cst_midnight,
+        seconds_until_next_cst_month,
+    )
 
 DEFAULT_MAX_WIRE_BYTES = 2 * 1024 * 1024       # 2 MiB compressed upload cap
 DEFAULT_MAX_RAW_BYTES = 12 * 1024 * 1024       # 12 MiB decompressed upload cap (anti-zip-bomb)
@@ -746,7 +758,9 @@ def build_server(
 
 
 def main(argv: list[str] | None = None) -> int:
-    root = Path(__file__).resolve().parent.parent
+    hub_dir = Path(__file__).resolve().parent
+    pkg_parent = hub_dir.parent
+    root = pkg_parent.parent if pkg_parent.name == "src" else pkg_parent
     parser = argparse.ArgumentParser(description="Run Memory Hub server.")
     parser.add_argument("--host", default=os.environ.get("MEMORY_HUB_HOST", "127.0.0.1"))
     parser.add_argument("--port", type=int, default=int(os.environ.get("MEMORY_HUB_PORT", "1112")))
@@ -770,7 +784,7 @@ def main(argv: list[str] | None = None) -> int:
         data_dir=Path(args.data_dir),
         config_dir=Path(args.config_dir),
         release_dir=Path(args.release_dir),
-        web_dir=root / "hub" / "web",
+        web_dir=hub_dir / "web",
         trusted_read_ips=args.trusted_read_ips,
         daily_ingress_limit_mb=args.daily_ingress_mb,
         monthly_egress_warn_gb=args.monthly_egress_warn_gb,

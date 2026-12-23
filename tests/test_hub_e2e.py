@@ -5,12 +5,17 @@ from __future__ import annotations
 import gzip
 import json
 import os
+import sys
 import tempfile
 import threading
 import unittest
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+SRC_DIR = Path(__file__).resolve().parent.parent / "src"
+if str(SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(SRC_DIR))
 
 from agent.client import post_json_gzip, run_sync_once
 from hub.db import MemoryHubDB
@@ -25,7 +30,7 @@ class TestHubEndToEnd(unittest.TestCase):
         self.data_dir = self.root / "data"
         self.cfg_dir = self.root / "config"
         self.rel_dir = self.root / "client-release"
-        self.web_dir = Path(__file__).resolve().parent.parent / "hub" / "web"
+        self.web_dir = SRC_DIR / "hub" / "web"
         self.cfg_dir.mkdir(parents=True)
 
         self.admin_token = "mh_adm_test_admin_token_123456"

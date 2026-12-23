@@ -27,7 +27,7 @@
 
 ## 核心特性
 
-- **零依赖 Python 标准库技术栈**：服务端（`hub/`）与采集端（`agent/`）全部基于 Python 3 标准库及内置 SQLite WAL 与 FTS5 trigram 全文检索，无需 `pip` 依赖、虚拟环境或 Node.js。
+- **零依赖 Python 标准库技术栈**：服务端（`src/hub/`）与采集端（`src/agent/`）全部基于 Python 3 标准库及内置 SQLite WAL 与 FTS5 trigram 全文检索，无需 `pip` 依赖、虚拟环境或 Node.js。
 - **高还原度结构化蒸馏与端侧脱敏**：解析 `Antigravity CLI`（含 `brain/<cid>/*.md` 文档）、`Codex CLI` 与 `Claude Code` 对话记录，自动剥离 Base64 内联图片与 `compacted` 历史重复拷贝，保留紧凑工具调用摘要与报错尾，过滤心跳噪声，并在上传前脱敏 API Key、私钥与 Bearer Token。
 - **字节偏移增量同步与幂等入库**：按文件 `(inode, byte_offset)` 原子记录读取游标，仅将新增完整 JSONL 行按 gzip 批量上传，服务端按 `(device_id, source, conversation_id, turn_key)` 幂等去重。
 - **双向流量账本与存储熔断护栏**：同时计量入方向与出方向的压缩传输字节及原文字节，内置每日入方向上限、每月出方向预警与硬熔断（`HTTP 429` 附带 `Retry-After`）以及 SQLite 磁盘硬上限（`HTTP 507`）。
@@ -43,25 +43,25 @@ git clone https://github.com/wty-yy/kata-memory-hub.git
 cd kata-memory-hub
 
 # 1. 生成管理员设备 Token 与采集端 .env 配置（chmod 600）
-python3 deploy/manage.py add-device --device workstation --name "Dev-Workstation" --role admin --hub-url http://127.0.0.1:1112
+python3 scripts/manage.py add-device --device workstation --name "Dev-Workstation" --role admin --hub-url http://127.0.0.1:1112
 
 # 2. 在 127.0.0.1:1112 启动 Hub 服务端
-MEMORY_HUB_TRUSTED_READ_IPS=127.0.0.1 python3 -m hub.server --host 127.0.0.1 --port 1112
+MEMORY_HUB_TRUSTED_READ_IPS=127.0.0.1 python3 src/hub/server.py --host 127.0.0.1 --port 1112
 
 # 3. 试扫描本机近 1 天对话体积（dry-run 不上传也不写游标）
-python3 agent/run.py --dry-run --lookback-days 1
+python3 src/agent/run.py --dry-run --lookback-days 1
 
 # 4. 执行一次真实增量同步
-python3 agent/run.py --once --env config/workstation-agent.env --lookback-days 1
+python3 src/agent/run.py --once --env config/workstation-agent.env --lookback-days 1
 
 # 5. 通过 CLI 查询今日摘要、全文检索与流量账本（或浏览器访问 http://127.0.0.1:1112）
 TOKEN="$(grep '^MEMORY_HUB_TOKEN=' config/workstation-agent.env | cut -d= -f2)"
-python3 cli/query.py --hub-url http://127.0.0.1:1112 --token "$TOKEN" digest
-python3 cli/query.py --hub-url http://127.0.0.1:1112 --token "$TOKEN" search "FTS5"
-python3 cli/query.py --hub-url http://127.0.0.1:1112 --token "$TOKEN" traffic
+python3 src/cli/query.py --hub-url http://127.0.0.1:1112 --token "$TOKEN" digest
+python3 src/cli/query.py --hub-url http://127.0.0.1:1112 --token "$TOKEN" search "FTS5"
+python3 src/cli/query.py --hub-url http://127.0.0.1:1112 --token "$TOKEN" traffic
 ```
 
-如需在 Linux 主机后台常驻运行，可参考 `deploy/` 中的服务模板（`memory-hub.service`、`memory-hub-agent.service`、`memory-hub-backup.timer` 与 `easytier-lab.toml.template`），或使用 `python3 deploy/manage.py install-agent --dest <dir> --env-file <env> --systemd-user` 安装用户级采集服务。
+如需在 Linux 主机后台常驻运行，可参考 `deploy/` 中的服务模板（`memory-hub.service`、`memory-hub-agent.service`、`memory-hub-backup.timer` 与 `easytier-lab.toml.template`），或使用 `python3 scripts/manage.py install-agent --dest <dir> --env-file <env> --systemd-user` 安装用户级采集服务。
 
 ## 配置
 
@@ -69,7 +69,7 @@ python3 cli/query.py --hub-url http://127.0.0.1:1112 --token "$TOKEN" traffic
 
 | 环境变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `MEMORY_HUB_HOST` | `127.0.0.1` | `hub.server` HTTP 监听地址 |
+| `MEMORY_HUB_HOST` | `127.0.0.1` | `src/hub/server.py` HTTP 监听地址 |
 | `MEMORY_HUB_PORT` | `1112` | 网页控制台与 `/api/v1/*` 接口端口 |
 | `MEMORY_HUB_TRUSTED_READ_IPS` | `""` | 可选，逗号分隔的 IPv4 白名单，允许免 Token 执行只读 `GET` 查询 |
 | `MEMORY_HUB_DATA_DIR` | `./data` | SQLite WAL 数据库存放目录（`memory_hub.sqlite`） |
@@ -78,16 +78,16 @@ python3 cli/query.py --hub-url http://127.0.0.1:1112 --token "$TOKEN" traffic
 | `MEMORY_HUB_EGRESS_WARN_GB` | `5.0` | 每月压缩出方向软告警阈值（GiB） |
 | `MEMORY_HUB_EGRESS_LIMIT_GB` | `10.0` | 每月压缩出方向硬熔断上限（GiB） |
 | `MEMORY_HUB_MAX_DB_GB` | `10.0` | SQLite 数据库最大体积（GiB），超限返回 `HTTP 507` |
-| `MEMORY_HUB_SOURCES` | `agy_cli,codex,claude` | `agent/run.py` 启用的逗号分隔采集来源 |
-| `MEMORY_HUB_INTERVAL_SECONDS` | `1800` | `agent/run.py --daemon` 同步周期（秒） |
+| `MEMORY_HUB_SOURCES` | `agy_cli,codex,claude` | `src/agent/run.py` 启用的逗号分隔采集来源 |
+| `MEMORY_HUB_INTERVAL_SECONDS` | `1800` | `src/agent/run.py --daemon` 同步周期（秒） |
 
 ## 目录与主要接口
 
-- `hub/server.py` 与 `hub/db.py`：标准库 `ThreadingHTTPServer`、Bearer Token 权限控制、gzip 压缩、流量/磁盘护栏及 SQLite WAL + FTS5 trigram 存储层。
-- `hub/web/`：无构建静态前端（`index.html`、`i18n.js`、`figtree.woff2`），包含年度活跃热力图、高分趋势图、单日明细、全文检索、审计台账与对话详情抽屉。
-- `agent/`：多工具增量采集端（`run.py`、`client.py`、`parsers.py`、`cursors.py`），支持 gzip 分批上传、端侧脱敏与可选 SHA-256 校验自更新。
-- `cli/query.py`：命令行检索工具，支持 `digest`、`search`、`show`、`devices`、`traffic` 与 `export-md`。
-- `deploy/`：设备签发与备份脚本（`manage.py`）、`systemd` 服务/定时器单元以及无 root EasyTier 私有内网上传模板（`easytier-lab.toml.template`）。
+- `src/hub/server.py` 与 `src/hub/db.py`：标准库 `ThreadingHTTPServer`、Bearer Token 权限控制、gzip 压缩、流量/磁盘护栏及 SQLite WAL + FTS5 trigram 存储层。
+- `src/hub/web/`：无构建静态前端（`index.html`、`i18n.js`、`figtree.woff2`），包含年度活跃热力图、高分趋势图、单日明细、全文检索、审计台账与对话详情抽屉。
+- `src/agent/`：多工具增量采集端（`run.py`、`client.py`、`parsers.py`、`cursors.py`），支持 gzip 分批上传、端侧脱敏与可选 SHA-256 校验自更新。
+- `src/cli/query.py`：命令行检索工具，支持 `digest`、`search`、`show`、`devices`、`traffic` 与 `export-md`。
+- `scripts/manage.py` 与 `deploy/`：设备签发与备份脚本（`scripts/manage.py`）、声明式 `systemd` 服务/定时器单元以及无 root EasyTier 私有内网上传模板（`deploy/easytier-lab.toml.template`）。
 
 核心接口包括 `GET /api/v1/health`、`POST /api/v1/ingest`、`POST /api/v1/heartbeat`、`GET /api/v1/client-release`、`GET /api/v1/stats/daily`、`GET /api/v1/digest`、`GET /api/v1/conversations`、`GET /api/v1/conversations/:id`、`GET /api/v1/search`、`GET /api/v1/devices` 以及 `GET /api/v1/traffic`。
 
